@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>กลุ่มอมตะ ทีม · แชตบอต AI ออนไลน์ 24 ชม.</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173932;background:#f1f5ee;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Sukhumvit Set","Thonburi",sans-serif}
+main{max-width:1100px;margin:auto;display:grid;grid-template-columns:.85fr 1.15fr;gap:7%;min-height:100svh;padding:36px 5%;align-items:center}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:2px;font-size:15px}
+.logo{display:grid;place-items:center;background:#0a5849;color:#d5ffa0;width:44px;height:44px;border-radius:14px;font-weight:800}
+h1{font-size:clamp(34px,4vw,52px);line-height:1.22;margin:28px 0 16px}h1 span{color:#11755e}
+p{color:#567068;margin:0 0 20px}
+a{display:inline-block;margin:6px 14px 6px 0;color:#106453;font-weight:700;font-size:14px}
+section{background:#fff;border-radius:26px;box-shadow:0 20px 60px #163e3014;overflow:hidden;display:flex;flex-direction:column;height:clamp(540px,80svh,720px)}
+header{background:#103f36;color:#fff;padding:18px 22px;display:flex;align-items:center;gap:12px}
+header small{display:block;color:#cfdfd9;font-size:12px}
+#reset{margin-left:auto;background:#ffffff18;border:1px solid #ffffff33;color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font:inherit;font-size:13px}
+#log{flex:1;overflow:auto;padding:20px;background:#f9fbf9}
+.row{display:flex;margin-bottom:14px}.me{justify-content:flex-end}
+.bubble{white-space:pre-wrap;background:#fff;border:1px solid #e1ebe6;border-radius:6px 18px 18px 18px;padding:12px 16px;max-width:86%;font-size:15px}
+.me .bubble{background:#116653;color:#fff;border:0;border-radius:18px 6px 18px 18px}
+.actions{display:flex;gap:8px;padding:12px 18px 4px;flex-wrap:wrap}
+.actions button{font:inherit;font-size:13px;padding:6px 12px;background:#eff8ef;color:#135747;border:1px solid #c6e4d2;border-radius:999px;cursor:pointer}
+form{display:flex;gap:8px;padding:10px 18px 16px}
+input{flex:1;padding:12px 16px;border-radius:14px;border:1px solid #dde6e1;background:#f4f6f5;font:inherit}
+form button{background:#105747;color:#fff;border:0;border-radius:14px;padding:0 18px;font:700 15px inherit;cursor:pointer}
+@media(max-width:820px){main{display:block;padding:16px}section{height:76vh;margin-top:16px}}
+</style></head><body>
+<main>
+  <aside>
+    <div class="brand"><span class="logo">A</span> AMATA TEAM • 24/7 CLOUD</div>
+    <h1>แชตบอต LINE<br><span>3 ธุรกิจ + OCR Excel</span></h1>
+    <p>ออนไลน์ 24 ชั่วโมงบน Vercel ฟรี ปิดเครื่อง Mac ก็ยังตอบ LINE ฟังเสียงลูกค้า และสแกนบิลลง Excel ได้ตลอดเวลา</p>
+    <div>
+      <a href="/leads">📊 ดูศูนย์รวม Lead &amp; Excel ↗</a>
+      <a href="/pitch">📑 เอกสารเสนอขาย (พิมพ์ PDF) ↗</a>
+      <a href="tel:0934322111">📞 โทร 093-432-2111</a>
+    </div>
+  </aside>
+  <section>
+    <header>
+      <span class="logo" style="background:#d5ffa0;color:#103f36">A</span>
+      <div><strong>กลุ่มอมตะ ทีม</strong><small>ออนไลน์ 24 ชม. • ใช้ข้อมูลสมมติสำหรับสาธิต</small></div>
+      <button id="reset">เริ่มใหม่</button>
+    </header>
+    <div id="log"></div>
+    <div class="actions">
+      <button>เมนู</button>
+      <button>อยากติดกล้อง 8 จุดที่โรงงาน</button>
+      <button>บ้านเดี่ยว 2 ชั้น</button>
+      <button>รายงานวันนี้</button>
+    </div>
+    <form><input placeholder="พิมพ์คำถามที่นี่..." maxlength="1000" required><button>ส่ง</button></form>
+  </section>
+</main>
+<script>
+const log=document.querySelector('#log'),inp=document.querySelector('input');
+let sid=(crypto.randomUUID?crypto.randomUUID():String(Date.now())),busy=false;
+function add(t,me=false){const r=document.createElement('div');r.className='row'+(me?' me':'');const b=document.createElement('div');b.className='bubble';b.textContent=t;r.append(b);log.append(r);log.scrollTop=log.scrollHeight;return r}
+async function send(text,init=false){
+  if(busy||!text.trim())return; busy=true;
+  if(init){log.innerHTML='';sid=String(Date.now());}else add(text,true);
+  const wait=add('กำลังคิดคำตอบ...');
+  try{
+    const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,sessionId:sid})});
+    const d=await r.json(); wait.remove(); add(d.output||'ขออภัยครับ ลองใหม่อีกครั้ง');
+  }catch{wait.remove();add('เชื่อมต่อไม่ได้ กรุณาลองใหม่ครับ')}
+  finally{busy=false}
+}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();send(inp.value);inp.value=''};
+document.querySelectorAll('.actions button').forEach(b=>b.onclick=()=>send(b.textContent));
+document.querySelector('#reset').onclick=()=>send('เมนู',true);
+send('เมนู',true);
+</script></body></html>
