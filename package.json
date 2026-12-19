@@ -1,0 +1,13 @@
+{
+  "name": "amata-line-bot-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AMATA Team 3-Company LINE AI Chatbot + Voice + OCR-to-Excel + Daily Owner Report on Vercel (0 THB/month)",
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1"
+  }
+}
